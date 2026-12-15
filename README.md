@@ -16,9 +16,8 @@ This work has been submitted to *IEEE Transactions on Circuits and Systems for V
 - [x] Physical asset import, interaction-driven layout optimization (IDLO) and gravity-based object placement (GBOP)
 - [x] Scene export, Blender rendering, layout editing and waypoint replay
 - [x] Support quantitative evaluation, ablation studies, and application experiments
-- [ ] Integrate physics-aware asset generation into the overall pipeline (under development)
-- [ ] Retrieval from the PartNet-Mobility and ArtiVerse simulation datasets
-- [ ] Deploy the Large-Scale Physical Indoor Scene Synthesis Engine and publicly release the generated dataset
+- [ ] Retrieval from the PartNet-Mobility and ArtiVerse simulation datasets (under development)
+- [ ] Deploy the Large-Scale Physical Indoor Scene Synthesis Engine and publicly release the generated dataset (under development)
 
 ## Installation
 
