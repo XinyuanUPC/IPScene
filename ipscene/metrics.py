@@ -6,7 +6,10 @@ from . import physics as sim
 from .assets import load_assets
 from .geometry import apply, box_rotate
 from .idlo import grid, bfs, entrance, HEIGHT, REACH, RADIUS
-from .planning import read
+from .planning import read, ROOT
+from .architecture import architecture
+
+PROXIES = read(ROOT / "configs" / "proxies.json")
 
 
 def cylinder(radius, height):
@@ -19,12 +22,18 @@ def cylinder(radius, height):
 def robot_body(trial):
     if "urdf" in trial:
         return p.loadURDF(str(Path(trial["urdf"]).resolve()), useFixedBase=True)
+    if trial.get("proxy"):
+        return sim.compound(np.asarray(PROXIES[trial["proxy"]]["boxes"], float))
     return cylinder(trial.get("radius", 0.3), trial.get("height", 1.0))
 
 
 def move_robot(body, trial, pose):
     x, y, angle = pose
-    height = trial.get("base_z", 0) if "urdf" in trial else trial.get("height", 1.0) / 2
+    height = (
+        trial.get("base_z", 0)
+        if "urdf" in trial or trial.get("proxy")
+        else trial.get("height", 1.0) / 2
+    )
     p.resetBasePositionAndOrientation(
         body, [x, y, height], p.getQuaternionFromEuler([0, 0, np.deg2rad(angle)])
     )
@@ -101,21 +110,31 @@ def navigation(trial, bodies, triangles):
     b = bodies[key]
     x, y, angle = trial["pose"]
     h = trial.get("height", 1.0)
-    eye = np.array([x, y, trial.get("eye", h)])
+    eye = np.array([x, y, trial.get("eye", PROXIES.get(trial.get("proxy"), {}).get("eye", h))])
     center = sim.box(b).mean(0)
-    direction = center[:2] - eye[:2]
-    diff = (np.degrees(np.arctan2(*direction[::-1])) - angle + 180) % 360 - 180
     ends = np.vstack([center, triangles[key].mean(1)[:: max(1, len(triangles[key]) // 256)]])
-    seen = any(hit[0] == b for hit in p.rayTestBatch([eye] * len(ends), eye + 1.001 * (ends - eye)))
+    directions = ends[:, :2] - eye[:2]
+    offsets = (np.degrees(np.arctan2(directions[:, 1], directions[:, 0])) - angle + 180) % 360 - 180
+    inside = np.flatnonzero(
+        (abs(offsets) <= 30 + 1e-10) & (np.linalg.norm(directions, axis=1) > 1e-9)
+    )
+    visible = []
+    if len(inside):
+        hits = p.rayTestBatch([eye] * len(inside), eye + 1.001 * (ends[inside] - eye))
+        visible = [float(offsets[i]) for i, hit in zip(inside, hits) if hit[0] == b]
+    seen = bool(visible)
     robot = robot_body(trial)
     move_robot(robot, trial, trial["pose"])
     close = bool(p.getClosestPoints(robot, b, 2.0 + 1e-8))
     p.removeBody(robot)
     return dict(
-        success=bool(seen and close and abs(diff) <= 30),
+        success=bool(seen and close),
         visible=seen,
         in_range=close,
-        angle_deg=float(diff),
+        angle_deg=float(offsets[0]),
+        visible_angle_deg=min(visible, key=abs, default=None),
+        in_fov_samples=len(inside),
+        visible_samples=len(visible),
         NE_m=footprint_distance(eye[:2], triangles[key]),
     )
 
@@ -123,7 +142,7 @@ def navigation(trial, bodies, triangles):
 def measure(scene, assets, radius=RADIUS, annotations=None, corners=False):
     notes = annotations or {}
     size = scene["size"]
-    surfaces = sim.start(size)
+    surfaces = sim.start(size, architecture(scene))
     bodies = {}
     outside = []
     anchors = {}
@@ -192,6 +211,7 @@ def measure(scene, assets, radius=RADIUS, annotations=None, corners=False):
             if "max_cm" in a and "max_deg" in a
         ],
         layout_seconds=scene.get("layout_seconds"),
+        single_seconds=scene.get("timing", {}).get("single_seconds"),
         navigation=nav,
     )
 

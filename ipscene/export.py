@@ -1,6 +1,6 @@
 import numpy as np
 import trimesh
-from .idlo import walls
+from .architecture import panels, architecture
 from .geometry import apply, transform
 from .planning import write
 
@@ -21,10 +21,15 @@ def export(scene, assets, out):
             lights.append(
                 apply((np.array(record["light"]) - [0.5, 0.5, 0]) * asset.size, T).tolist()
             )
-    for i, b in enumerate([*walls(room), np.array([[0, 0, -0.06], [*room[:2], 0]])]):
-        m = trimesh.creation.box(b[1] - b[0], transform=transform(b.mean(0)))
-        m.visual.face_colors = [228, 225, 218, 255] if i < 4 else [185, 158, 128, 255]
-        graph.add_geometry(m, node_name=f"room_{i}")
+    for i, (_, boxes) in enumerate(panels(room, architecture(scene))):
+        for j, b in enumerate(boxes):
+            m = trimesh.creation.box(b[1] - b[0], transform=transform(b.mean(0)))
+            m.visual.face_colors = [228, 225, 218, 255]
+            graph.add_geometry(m, node_name=f"room_{i}_{j}")
+    b = np.array([[0, 0, -0.06], [*room[:2], 0]])
+    m = trimesh.creation.box(b[1] - b[0], transform=transform(b.mean(0)))
+    m.visual.face_colors = [185, 158, 128, 255]
+    graph.add_geometry(m, node_name="room_4")
     graph.apply_transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]]))
     graph.export(str(out / "scene.glb"))
     scene["lights"] = lights

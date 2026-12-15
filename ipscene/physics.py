@@ -2,7 +2,7 @@ import numpy as np
 import pybullet as p
 from scipy.spatial.transform import Rotation
 from .geometry import transform, yaw
-from .idlo import walls
+from .architecture import panels
 
 DT = 1 / 240
 DOWN = np.array([0.0, 0.0, -1.0])
@@ -27,12 +27,21 @@ def solid(box):
     return p.createMultiBody(0, col, basePosition=box.mean(0))
 
 
-def start(size):
+def compound(boxes):
+    col = p.createCollisionShapeArray(
+        shapeTypes=[p.GEOM_BOX] * len(boxes),
+        halfExtents=((boxes[:, 1] - boxes[:, 0]) / 2).tolist(),
+        collisionFramePositions=boxes.mean(1).tolist(),
+    )
+    return p.createMultiBody(0, col)
+
+
+def start(size, room=None):
     p.resetSimulation()
     p.setTimeStep(DT)
     p.setGravity(0, 0, 0)
     x, y, z = size
-    surfaces = {f"wall{i+1}": solid(b) for i, b in enumerate(walls(size))}
+    surfaces = {wall: compound(boxes) for wall, boxes in panels(size, room)}
     surfaces["floor"] = solid(np.array([[0, 0, -0.1], [x, y, 0]]))
     surfaces["ceiling"] = solid(np.array([[0, 0, z], [x, y, z + 0.1]]))
     return surfaces
@@ -251,8 +260,10 @@ def place(asset, spec, parent, rel, side, frames, bodies, size, rng, tries=20):
     return None, dict(stable=False, reason="no valid release", attempt=tries)
 
 
-def assemble(items, secondary, relations, assets, size, seed):
-    surfaces = start(size)
+def assemble(
+    items, secondary, relations, assets, size, seed, room=None, strategy="gbop", poses=None
+):
+    surfaces = start(size, room)
     bodies = surfaces.copy()
     frames = {}
     records = {}
@@ -281,7 +292,16 @@ def assemble(items, secondary, relations, assets, size, seed):
         if parent not in bodies:
             attempts[key] = dict(stable=False, reason="support unavailable")
             continue
-        T, info = place(asset, spec, parent, rel, side, frames, bodies, size, rng)
+        if strategy == "gbop":
+            T, info = place(asset, spec, parent, rel, side, frames, bodies, size, rng)
+        else:
+            from .baselines import direct
+
+            replay = None if poses is None or strategy == "rule" else poses[key]
+            T, info = direct(
+                strategy, asset, spec, parent, rel, side, frames, bodies, size, rng, replay
+            )
+        info["strategy"] = strategy
         attempts[key] = info
         if T is None:
             continue

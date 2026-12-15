@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pybullet as p
 from ipscene import physics
+from ipscene.architecture import architecture
 from ipscene.metrics import restore
 from ipscene.planning import write
 
@@ -25,7 +26,7 @@ def main():
         scene, assets = restore(args.scene, Path(tmp), args.assets)
         p.connect(p.GUI if args.gui else p.DIRECT)
         try:
-            physics.start(scene["size"])
+            physics.start(scene["size"], architecture(scene))
             joints = {}
             for key, row in scene["objects"].items():
                 body = physics.load(

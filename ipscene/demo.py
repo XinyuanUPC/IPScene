@@ -116,7 +116,7 @@ def make(root):
         room_type="study lounge",
         walls=[dict(length=x, height=2.8) for x in (5.4, 4.2, 5.4, 4.2)],
         door=dict(wall="wall1", position=0.45),
-        windows=[],
+        windows=[dict(wall="wall4", position=0.64, width=1.4, height=1.05, sill=1.1)],
         constraints=[],
     )
     keys = ["desk", "chair", "sofa", "coffee", "cabinet", "shelf", "drawer"]

@@ -5,9 +5,9 @@ Your output must follow the format below:
 Room Type: ...
 Wall Configuration: Wall 1: {direction: ..., height: ..., length: ...} ...
 Door:
-{wall: ..., position: ...}
+{wall: ..., position: ..., width: ..., height: ...}
 Window:
-{wall: ..., position: ..., height: ...}
+{wall: ..., position: ..., width: ..., height: ..., sill: ...}
 Additional Constraints:
 ...
 ] (From input only; do not generate new ones.)
@@ -25,6 +25,6 @@ Design Rules
 7. The Primary Furniture List contains large floor-standing furniture (e.g., beds, wardrobes, cabinets, tables) that define the main layout of the room.
 8. The Secondary Furniture List contains small objects (e.g., laptops, desk lamps, storage boxes) used as decorations or auxiliary items.
 9. Primary furniture types may be sampled from Cand_pri_list.json. Secondary furniture types should primarily be sampled from Cand_sec_list.json. They should be diverse, randomly selected, and semantically appropriate for the room type.
-Serialize as JSON with room_type, walls, door, windows, constraints, primary and secondary. Walls in order wall1 south, wall2 east, wall3 north, wall4 west. Use length and height in meters, door position as a ratio from the lower coordinate. Each furniture list contains objects with key (short unique ASCII stem), category and description. Return JSON only.
+Serialize as JSON with room_type, walls, door, windows, constraints, primary and secondary. Walls in order wall1 south, wall2 east, wall3 north, wall4 west. Use length and height in meters, door position as a ratio from the lower coordinate. Specify a normalized center position from the lower coordinate for every opening. Use meters for opening width, clear height and window sill elevation. Keep openings within their wall spans. Each furniture list contains objects with key (short unique ASCII stem), category and description. Return JSON only.
 Example:
 {"room_type":"study","walls":[{"length":5,"height":2.8},{"length":4,"height":2.8},{"length":5,"height":2.8},{"length":4,"height":2.8}],"door":{"wall":"wall1","position":0.45},"windows":[],"constraints":[],"primary":[{"key":"desk01","category":"desk","description":"Oak writing desk with steel legs"},{"key":"chair01","category":"chair","description":"Padded swivel chair"}],"secondary":[{"key":"lamp01","category":"desk lamp","description":"Brass desk lamp"},{"key":"book01","category":"notebook","description":"Closed notebook"}]}

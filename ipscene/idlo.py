@@ -12,16 +12,10 @@ REACH = 0.8
 HEIGHT = 1.8
 
 
-def walls(size):
-    x, y, z = size
-    return np.array(
-        [
-            [[0, -0.1, 0], [x, 0, z]],
-            [[x, 0, 0], [x + 0.1, y, z]],
-            [[0, y, 0], [x, y + 0.1, z]],
-            [[-0.1, 0, 0], [0, y, z]],
-        ]
-    )
+def walls(size, room=None):
+    from .architecture import panels
+
+    return np.vstack([boxes for _, boxes in panels(size, room)])
 
 
 def entrance(size, door):
@@ -67,7 +61,7 @@ def space(boxes, owners, n):
     g = d[:, 1::-1] * (s[:, :2] < clip[:, :2])
     g[ids, axis] += 2 * depth
     g *= d[:, 2, None] * np.where(diff[:, :2] >= 0, 1.0, -1.0)
-    forces = np.zeros((n + 4, 2))
+    forces = np.zeros((max(n, int(owners.max()) + 1), 2))
     np.add.at(forces, owners[i], g)
     np.add.at(forces, owners[j], -g)
     return energy, forces[:n]
@@ -156,7 +150,7 @@ def propagate(force, boxes, fixed, step=STEP):
 
 
 class Layout:
-    def __init__(self, items, size, door, path="line", spread=True, radius=RADIUS):
+    def __init__(self, items, size, door, path="line", spread=True, radius=RADIUS, windows=None):
         self.size = np.array(size, float)
         self.items = items
         self.path = path
@@ -164,7 +158,7 @@ class Layout:
         self.r = radius
         self.xy = np.array([o.xy for o in items], float)
         self.fixed = np.array([o.asset.fixed for o in items], bool)
-        self.fixed_walls = walls(size)
+        self.fixed_walls = walls(size, dict(door=door, windows=windows))
         self.points = grid(size)
         self.start = entrance(size, door) if door else np.zeros(2)
         self.n = len(items)
@@ -286,7 +280,7 @@ class Layout:
             raise ValueError("iterations must be positive")
         who = np.concatenate(
             [np.full(len(o.dual), i) for i, o in enumerate(self.items)]
-            + [np.arange(self.n, self.n + 4)]
+            + [np.arange(self.n, self.n + len(self.fixed_walls))]
         )
         history = []
         for _ in range(budget):

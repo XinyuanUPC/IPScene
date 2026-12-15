@@ -1,0 +1,192 @@
+{
+  "radius": {
+    "table": "I",
+    "label": "tab:isr_radius",
+    "manifest": "ablation",
+    "candidates": 5,
+    "radii": [
+      0.29,
+      0.32,
+      0.35,
+      0.38
+    ],
+    "metrics": [
+      "ISR_pct"
+    ]
+  },
+  "raters": {
+    "table": "II",
+    "label": "tab:human_evaluation",
+    "manifest": "ratings",
+    "preliminary": {
+      "groups": 2,
+      "per_group": 3
+    },
+    "main": {
+      "groups": 4,
+      "per_group": 2
+    }
+  },
+  "comparison": {
+    "table": "III",
+    "label": "tab1",
+    "manifest": "comparison",
+    "candidates": 1,
+    "variants": {
+      "IPScene": []
+    },
+    "external": [
+      "I-Design",
+      "Holodeck",
+      "DirectLayout",
+      "Reason-3D"
+    ],
+    "model": "GPT-6 Sol",
+    "metrics": [
+      "OOB_pct",
+      "OCR_pct",
+      "ISR_pct",
+      "criteria",
+      "UR_pct",
+      "single_seconds",
+      "single_seconds_std"
+    ]
+  },
+  "physcene": {
+    "table": "IV",
+    "label": "tab:physcene",
+    "manifest": "physcene",
+    "candidates": 1,
+    "variants": {
+      "IPScene": []
+    },
+    "external": [
+      "PhyScene"
+    ],
+    "metrics": [
+      "OOB_pct",
+      "OCR_pct",
+      "ISR_pct",
+      "HR",
+      "UR_pct"
+    ]
+  },
+  "ablation": {
+    "table": "V",
+    "label": "tab2",
+    "manifest": "ablation",
+    "candidates": 5,
+    "variants": {
+      "LT1": [
+        "--no-idlo"
+      ],
+      "LT1_IDLO": [],
+      "LT2": [
+        "--no-idlo"
+      ],
+      "constraints": [
+        "--no-space",
+        "--path",
+        "off"
+      ],
+      "space": [
+        "--path",
+        "off"
+      ],
+      "path": []
+    },
+    "metrics": [
+      "OCR_pct",
+      "HR",
+      "ISR_pct",
+      "JMCR_pct"
+    ]
+  },
+  "paths": {
+    "table": "VI",
+    "label": "tab:isr_path_ablation",
+    "manifest": "ablation",
+    "candidates": 5,
+    "variants": {
+      "astar_local": [
+        "--path",
+        "astar",
+        "--no-propagation"
+      ],
+      "astar": [
+        "--path",
+        "astar"
+      ],
+      "line_local": [
+        "--no-propagation"
+      ],
+      "line": []
+    },
+    "metrics": [
+      "ISR_pct"
+    ]
+  },
+  "placement": {
+    "table": "VII",
+    "label": "tab:gbop_stability",
+    "manifest": "placement",
+    "strategies": [
+      "llm",
+      "llm-star",
+      "rule",
+      "gbop"
+    ],
+    "supports": 20,
+    "items": 25,
+    "placements": 1000,
+    "metrics": [
+      "stable_pct",
+      "drift_cm",
+      "drift_deg"
+    ]
+  },
+  "editing": {
+    "table": "VIII",
+    "label": "tab4",
+    "manifest": "editing",
+    "candidates": 1,
+    "variants": {
+      "original": [],
+      "edited": [
+        "--no-idlo"
+      ],
+      "edited_IDLO": []
+    },
+    "requests": 5,
+    "metrics": [
+      "OCR_pct",
+      "ISR_pct",
+      "ESR_pct"
+    ]
+  },
+  "navigation": {
+    "table": "IX",
+    "label": "tab5",
+    "manifest": "navigation",
+    "candidates": 1,
+    "variants": {
+      "off": [
+        "--path",
+        "off"
+      ],
+      "on": []
+    },
+    "proxies": [
+      "humanoid",
+      "robot_dog"
+    ],
+    "models": {
+      "GPT-6 Sol": "IPSCENE_GPT_MODEL",
+      "Qwen3.7-Max": "IPSCENE_QWEN_MODEL"
+    },
+    "metrics": [
+      "SR_pct",
+      "NE_m"
+    ]
+  }
+}

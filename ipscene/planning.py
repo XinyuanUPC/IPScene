@@ -39,7 +39,7 @@ def request(endpoint, body):
         return json.load(response)
 
 
-def chat(system, text, image=None):
+def chat(system, text, image=None, model=None):
     content = text
     if image:
         mime = mimetypes.guess_type(str(image))[0]
@@ -48,7 +48,7 @@ def chat(system, text, image=None):
     result = request(
         "/chat/completions",
         dict(
-            model=os.environ["IPSCENE_MODEL"],
+            model=model or os.environ["IPSCENE_MODEL"],
             response_format=dict(type="json_object"),
             messages=[dict(role="system", content=system), dict(role="user", content=content)],
         ),
@@ -124,7 +124,25 @@ def infer_rigid(meta, root, images):
         write(folder / "asset.json", {k: result[k] for k in ("size_m", "mass", "description")})
 
 
-def reason(meta, assets, image=None, edit=None, layout=None):
+def retrieve(meta, catalog):
+    rows = read(catalog)
+    for obj in meta["primary"] + meta["secondary"]:
+        category = obj["category"].strip().casefold()
+        matches = [r for r in rows if r["category"].strip().casefold() == category]
+        if not matches:
+            raise ValueError(f"Missing catalog category: {category}")
+        words = lambda text: set(re.findall(r"\w+", text.casefold()))
+        wanted = words(obj["description"])
+
+        def rank(row):
+            found = words(row.get("description", ""))
+            return (row["key"] == obj["key"], len(wanted & found) / max(1, len(wanted | found)))
+
+        obj["key"] = max(matches, key=rank)["key"]
+    return meta
+
+
+def reason(meta, assets, image=None, edit=None, layout=None, count=None):
     physical = []
     for kind, prefix in [("primary", "a"), ("secondary", "b")]:
         for i, item in enumerate(meta[kind]):
@@ -143,6 +161,8 @@ def reason(meta, assets, image=None, edit=None, layout=None):
             )
     context = dict(scene=meta, room=size(meta).tolist(), objects=physical)
     system = prompt("structured") + "\n" + prompt("design")
+    if count:
+        system += f"\nOverride the default proposal count. Return exactly {count} candidates in Pr and Re."
     if edit:
         context.update(original=layout, edits=edit)
         system += "\nRevise the given T2. Preserve unaffected objects, room boundaries and the number of proposals. Use supplied assets only. Apply every requested change consistently to Pr, Se and Re."

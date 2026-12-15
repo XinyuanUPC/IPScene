@@ -113,7 +113,11 @@ def pool(results):
     drift = [d for row in results for d in row["drift"]]
     nav = [t for row in results for t in row["navigation"]]
     times = [v["layout_seconds"] for v in results if v["layout_seconds"] is not None]
+    single = [v["single_seconds"] for v in results if v.get("single_seconds") is not None]
     stats.update(
+        single_trials=len(single),
+        single_seconds=mean(single),
+        single_seconds_std=float(np.std(single)) if single else None,
         inaccessible_pct=rate(counts["primary"] - counts["reachable"], counts["primary"]),
         trajectories=len(drift),
         drift_cm=mean([v[0] for v in drift]),
