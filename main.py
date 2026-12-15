@@ -26,16 +26,18 @@ def execute(i, data=None):
     if args.single_box:
         for item in items:
             item.dual = item.geo[None]
-    solver = Layout(
-        items,
-        size,
-        meta.get("door"),
-        args.path,
-        not args.no_propagation,
-        args.radius,
-        meta.get("windows"),
-    )
-    stats = {} if args.no_idlo else solver.run(args.iterations, not args.no_space)
+    stats = {}
+    if not args.no_idlo:
+        solver = Layout(
+            items,
+            size,
+            meta.get("door"),
+            args.path,
+            not args.no_propagation,
+            args.radius,
+            meta.get("windows"),
+        )
+        stats = solver.run(args.iterations, not args.no_space)
     solved = time.perf_counter()
     p.connect(p.DIRECT)
     try:
