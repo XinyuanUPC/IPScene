@@ -8,6 +8,7 @@ Xinyuan Chen<sup>1</sup>, Mingwen Shao<sup>2,1,*</sup>, Qiao Zhang<sup>1</sup>, 
 <sup>4</sup> Qingdao University of Science and Technology  
 <sup>*</sup> Corresponding author
 
+This work has been submitted to *IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)*.
 
 ## Progress
 
@@ -15,6 +16,7 @@ Xinyuan Chen<sup>1</sup>, Mingwen Shao<sup>2,1,*</sup>, Qiao Zhang<sup>1</sup>, 
 - [x] Physical asset import, interaction-driven layout optimization (IDLO) and gravity-based object placement (GBOP)
 - [x] Scene export, Blender rendering, layout editing and waypoint replay
 - [x] Quantitative evaluation
+- [ ] Integrate physics-aware asset generation into the overall pipeline (under development)
 - [ ] Retrieval from the PartNet-Mobility and ArtiVerse simulation datasets (under development)
 
 ## Installation
