@@ -253,3 +253,12 @@ def load_assets(root, keys, cache):
             raise ValueError(key)
         result[key] = Asset((root / key).resolve(), cache.resolve())
     return result
+
+
+def restore(file, cache, root=None):
+    from .planning import read
+
+    scene = read(file)
+    path = root or file.parent / scene["assets"].replace(chr(92), "/")
+    assets = load_assets(Path(path), [row["asset"] for row in scene["objects"].values()], cache)
+    return scene, assets

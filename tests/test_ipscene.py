@@ -8,12 +8,12 @@ from pathlib import Path
 import numpy as np
 import pybullet as p
 import main
-import evaluate
+from evaluation import evaluate
 from ipscene import demo, planning, physics, idlo
 from ipscene.geometry import transform, corners
 from ipscene.assets import load_assets
-from ipscene.metrics import measure, follow
-from ipscene.statistics import pool, human, preliminary
+from evaluation.metrics import measure, follow
+from evaluation.aggregation import pool, human, preliminary
 
 
 def row(key, xyz, primary=True):
@@ -47,7 +47,7 @@ class Pipeline(unittest.TestCase):
                 main.main()
                 self.assertEqual(chat.call_count, 2)
                 self.assertIn("a0|desk|desk|", chat.call_args.args[1])
-            with patch("sys.argv", ["evaluate.py", str(dest)]), patch("builtins.print"):
+            with patch("sys.argv", ["evaluation/evaluate.py", str(dest)]), patch("builtins.print"):
                 evaluate.main()
             report = planning.read(dest / "metrics.json")["summary"]
             self.assertEqual(report["counts"]["objects"], 12)

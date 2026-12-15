@@ -8,6 +8,7 @@ assets/*
 !assets/.gitkeep
 result/
 runs/
+inputs/
 *.blend1
 navigation.json
 metrics.json

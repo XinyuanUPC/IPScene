@@ -1,11 +1,18 @@
-import argparse, os, tempfile
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import argparse, os, tempfile
 from collections import defaultdict
 import pybullet as p
-from ipscene import planning, experiments as exp
-from ipscene.metrics import restore, measure
-from ipscene.statistics import pool, human, rate, mean
-from navigate import run_trial
+from ipscene import planning
+from evaluation import experiments as exp
+from ipscene.assets import restore
+from evaluation.metrics import measure
+from evaluation.aggregation import pool, human, rate, mean
+from evaluation.navigate import run_trial
 from main import main as generate
 
 

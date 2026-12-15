@@ -1,7 +1,12 @@
-import argparse
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import argparse
 from ipscene import demo
-from ipscene.experiments import TABLES, manifest, make_fixture, initial
+from evaluation.experiments import TABLES, manifest, make_fixture, initial
 from ipscene.planning import write, read
 
 

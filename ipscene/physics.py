@@ -295,7 +295,7 @@ def assemble(
         if strategy == "gbop":
             T, info = place(asset, spec, parent, rel, side, frames, bodies, size, rng)
         else:
-            from .baselines import direct
+            from evaluation.baselines import direct
 
             replay = None if poses is None or strategy == "rule" else poses[key]
             T, info = direct(

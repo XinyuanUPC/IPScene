@@ -5,7 +5,8 @@ import pybullet as p
 import numpy as np
 import trimesh
 import main
-from ipscene import physics, metrics, experiments as exp, planning, baselines
+from ipscene import physics, planning
+from evaluation import metrics, experiments as exp, baselines
 from ipscene.assets import load_assets
 from ipscene.geometry import transform
 from ipscene.export import export

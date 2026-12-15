@@ -4,8 +4,8 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import pybullet as p
 from PIL import Image
-from .geometry import transform, yaw
-from . import physics as sim, planning
+from ipscene.geometry import transform, yaw
+from ipscene import physics as sim, planning
 
 
 def preview(target, direction, span, file):

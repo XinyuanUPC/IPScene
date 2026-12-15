@@ -1,9 +1,15 @@
-import argparse, json, tempfile
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import argparse, json, tempfile
 import pybullet as p
 from ipscene.planning import read, write
-from ipscene.metrics import restore, measure
-from ipscene.statistics import pool, human, preliminary
+from ipscene.assets import restore
+from evaluation.metrics import measure
+from evaluation.aggregation import pool, human, preliminary
 
 
 def main():

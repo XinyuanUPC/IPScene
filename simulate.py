@@ -7,7 +7,7 @@ import numpy as np
 import pybullet as p
 from ipscene import physics
 from ipscene.architecture import architecture
-from ipscene.metrics import restore
+from ipscene.assets import restore
 from ipscene.planning import write
 
 

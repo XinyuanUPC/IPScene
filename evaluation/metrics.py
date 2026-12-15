@@ -2,12 +2,12 @@ from itertools import combinations
 from pathlib import Path
 import numpy as np
 import pybullet as p
-from . import physics as sim
-from .assets import load_assets
-from .geometry import apply, box_rotate
-from .idlo import grid, bfs, entrance, HEIGHT, REACH, RADIUS
-from .planning import read, ROOT
-from .architecture import architecture
+from ipscene import physics as sim
+from ipscene.geometry import apply, box_rotate
+from ipscene.idlo import grid, bfs, entrance, HEIGHT, REACH, RADIUS
+from ipscene.planning import read
+from . import ROOT
+from ipscene.architecture import architecture
 
 PROXIES = read(ROOT / "configs" / "proxies.json")
 
@@ -214,10 +214,3 @@ def measure(scene, assets, radius=RADIUS, annotations=None, corners=False):
         single_seconds=scene.get("timing", {}).get("single_seconds"),
         navigation=nav,
     )
-
-
-def restore(file, cache, root=None):
-    scene = read(file)
-    path = root or file.parent / scene["assets"].replace(chr(92), "/")
-    assets = load_assets(Path(path), [row["asset"] for row in scene["objects"].values()], cache)
-    return scene, assets

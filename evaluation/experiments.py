@@ -4,10 +4,11 @@ from collections import defaultdict
 from types import SimpleNamespace
 import numpy as np
 import pybullet as p
-from . import physics, demo
-from .assets import load_assets
-from .planning import ROOT, read, write, chat
-from .statistics import mean, rate
+from ipscene import physics, demo
+from ipscene.assets import load_assets
+from ipscene.planning import read, write, chat
+from . import ROOT
+from .aggregation import mean, rate
 
 TABLES = read(ROOT / "configs" / "tables.json")
 

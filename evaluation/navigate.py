@@ -1,9 +1,15 @@
-import argparse, json, tempfile
+import sys
 from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import argparse, json, tempfile
 import numpy as np
 import pybullet as p
 from ipscene import planning, physics
-from ipscene.metrics import restore, follow, navigation, PROXIES
+from ipscene.assets import restore
+from evaluation.metrics import follow, navigation, PROXIES
 from ipscene.geometry import apply
 from ipscene.architecture import architecture
 
