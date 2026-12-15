@@ -1,0 +1,5 @@
+Review each room rendering independently. Record one score per criterion on a scale from 0 (very poor) to 10 (excellent).
+Interactivity. Starting at the room entrance, could a person reach and use the main furniture? Consider blocked passages and access to interaction areas.
+Layout rationality. Is the furniture arranged logically for the intended room type? Consider functional groupings, room boundaries, and spatial conflicts such as overlapping objects.
+Aesthetics. Is the layout balanced and visually coherent? Consider furniture distribution and spacing. Disregard lighting, textures, and rendering artifacts.
+Usability. Could the room be used for its intended purpose as laid out? Record Yes or No as a separate judgment and briefly explain the ratings.

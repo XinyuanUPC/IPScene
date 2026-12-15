@@ -1,0 +1,27 @@
+Review each room rendering independently. Use integer scores from 1 (very
+poor) to 5 (excellent), with 2 for poor, 3 for adequate, and 4 for good.
+For the overall-only form, record one overall quality score. For the
+six-score form, record the overall quality score and one score for each
+of the five criteria below.
+Overall quality. Assign one independent score for the room layout
+as a whole. Consider how well the furniture arrangement supports the
+room's intended use, whether people can move through the room and use the
+furniture, and whether the layout is visually coherent and physically
+plausible.
+Aesthetics. Assess visual balance and coherence. Consider how furniture
+scale, spacing, and distribution shape the composition. Judge the layout itself
+and disregard lighting, textures, and rendering artifacts.
+Design. Assess whether the layout supports the intended room type.
+Check whether the main activity has a clear area, related activities are grouped,
+and different activity zones can function without interfering with one another.
+Suite. Check whether furniture pieces that are used together have suitable
+relative positions, orientations, and spacing. For example, dining chairs should
+face the table and sit close enough to serve it, and nightstands should sit beside
+the bed within easy reach.
+Spatial. Check whether a person can reach and use the furniture from the
+room entrance. Look for clear walking paths and enough space to sit down, pull
+out chairs, and open doors or drawers.
+Physical. Check whether objects are placed without unintended overlap
+and have stable support. Look for furniture that intersects walls or other
+objects, items that appear to float, and objects that overhang their supporting
+surfaces in ways that make them unstable.

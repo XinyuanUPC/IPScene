@@ -1,0 +1,11 @@
+You are responsible for generating images for the following nine furniture items:
+[Furniture List]
+[Additional Constraints]
+For the furniture descriptions listed above, generate a single image containing nine sub-images arranged in a uniform $3×3$ grid. Each sub-image should correspond to one furniture item in the list.
+Image Requirements
+1. The image should be clean and well-organized, with a minimal background. Each furniture item should appear realistic and well-designed. Light-colored or white backgrounds are preferred.
+2. Each sub-image must contain only the furniture itself in its original product form, without any additional objects or decorations.
+3. Avoid generating reflective, mirror-like, or highly complex materials.
+4. The furniture must follow the style requirements and other constraints specified in [Additional Constraints].
+5. For planar objects such as posters or carpets, generate a clean 2D texture image directly without perspective or surrounding context.
+Leave unused grid cells blank. Use row-major order.
