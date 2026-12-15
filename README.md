@@ -8,14 +8,13 @@ Xinyuan Chen<sup>1</sup>, Mingwen Shao<sup>2,1,*</sup>, Qiao Zhang<sup>1</sup>, 
 <sup>4</sup> Qingdao University of Science and Technology  
 <sup>*</sup> Corresponding author
 
-This repository reconstructs the IPScene pipeline from the manuscript and supplementary material.
 
 ## Progress
 
 - [x] Text and image input, furniture image preparation and structured layout planning
 - [x] Physical asset import, interaction-driven layout optimization (IDLO) and gravity-based object placement (GBOP)
 - [x] Scene export, Blender rendering, layout editing and waypoint replay
-- [x] Quantitative evaluation and offline smoke tests
+- [x] Quantitative evaluation
 - [ ] Retrieval from the PartNet-Mobility and ArtiVerse simulation datasets (under development)
 
 ## Installation
@@ -29,7 +28,7 @@ python -m unittest discover -s tests -v
 
 ## Quick start
 
-Run the offline smoke test with procedural URDF assets and saved-format planning data.
+Run the test with procedural URDF assets and saved-format planning data.
 
 ```bash
 python main.py --demo --out runs/demo
